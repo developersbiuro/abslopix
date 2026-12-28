@@ -25,9 +25,15 @@ uploaded to a server. No sign-up, no watermark.
 ## Project structure
 
 - `index.html`, `<tool>/index.html`, `blog/<slug>/index.html`, `about/`, … —
-  one real HTML file per route (46 routes) with pre-rendered title, meta
-  description, canonical, Open Graph/Twitter tags and JSON-LD in raw HTML.
-- `404.html` — clean 404 view for unknown URLs.
+  one real HTML file per route (52 routes) with pre-rendered title, meta
+  description, canonical, Open Graph/Twitter tags, JSON-LD **and the full
+  unique page content** (intro, about, how-to steps, tips, visible FAQs,
+  related-tool/guide links, footer/nav links) in raw HTML.
+- Intent-matched preset pages for exact searches — `/compress-jpg/`,
+  `/compress-png/`, `/compress-webp/`, `/jpg-to-pdf/`, `/png-to-pdf/` and
+  the `/image-converter/` hub — each with unique content and the tool
+  pre-set for that job, linked from the homepage and related tools.
+- `404.html` — clean 404 view for unknown URLs, `noindex,follow`.
 - `app.min.css`, `app.min.js` — split, minified, cacheable assets.
 - `assets/` — self-hosted Inter WOFF2 (`assets/fonts/`), 1200×630 OG image,
   icons, logo files.
@@ -82,6 +88,23 @@ After approval:
    publisher ID, then rebuild.
 2. Replace the `ads.txt` comment with your publisher line.
 3. Enable the marked ad slots with real ad units.
+
+## SEO (29 December 2026)
+
+Technical + on-page pass: every route pre-renders its full content in raw
+HTML (tool pages ~550–750 words in `<main>`, homepage ~1,850, blog articles
+932–1,207 words of body copy); every page has a unique title ≤60 chars and
+description of 140–160 chars, self-canonical on `pix.abslorank.top`,
+complete OG/Twitter tags (`og:type=article` on posts), and valid schema
+(WebSite + SearchAction backed by a working `/?q=` search, Organization,
+WebApplication, FAQPage matching the visible FAQs, BreadcrumbList, Article
+with `dateModified`, Blog/ItemList). Internal linking: homepage links every
+tool by category plus the preset pages, each tool links 4–6 related tools,
+blog articles link their tools, no orphan pages. `sitemap.xml` lists
+exactly the 52 indexable routes with `lastmod`; `robots.txt` allows all
+(except `/src/`) and points to the sitemap. The followable
+`https://abslorank.top/` link appears exactly twice (footer
+Partners/Resources + About), `rel="noopener"`, no `nofollow`.
 
 ## Verification (29 December 2026)
 
