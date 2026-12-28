@@ -1,1 +1,2 @@
-google.com, pub-XXXXXXXXXXXXXXXX, DIRECT, f08c47fec0942fa0
+# AbsloPix — Google AdSense is not yet approved for this site.
+# After approval, add your publisher line here (google.com, your publisher ID, DIRECT, f08c47fec0942fa0).
