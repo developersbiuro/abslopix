@@ -126,3 +126,98 @@ deployment.
 Notes on scope: heavy work yields to the main thread between files/pages
 (no Web Worker rewrite); PNG compression notifies the user when lossless PNG
 cannot shrink further instead of bundling a quantizer (UPNG).
+
+## Redesign changelog (29 December 2026, evening)
+
+Professional UI/UX redesign + mobile-first pass. No tool engines, URLs,
+SEO copy, schema, canonicals, CSP, manifest, service worker (cache bumped
+to `abslopix-v4`), sitemap or robots changed; ad slots stay hidden.
+
+- **Design tokens:** full CSS-variable system (navy/royal/sky/cyan,
+  success/warning/error, category colours), 16px card / 12px button radii,
+  Inter scale (H1 44px desktop / 30px mobile, body 16.5px/1.6), soft
+  layered shadows, 150–200ms motion, `prefers-reduced-motion` respected.
+  Contrast checked: all text pairs ≥4.5:1 in light and dark (e.g. body
+  15.1:1, muted 6.9:1, white on royal 6.0:1, dark body 16.5:1).
+- **Homepage:** hero with large search (autocomplete) + 6 quick-action
+  chips, trust bar (private / no sign-up / no watermark / free forever /
+  works offline), Recently used, 6 big Most-popular cards, tabbed tools
+  (All / Image / Convert / PDF / Extra, arrow-key navigable, all cards in
+  DOM), How it works (Choose → Add → Download), 4 Why cards, FAQ
+  accordion, latest 3 blog cards, final CTA banner. Same layout is
+  pre-rendered in raw HTML by `build.py` (no-JS/SEO parity).
+- **Tool pages:** breadcrumb, H1 + one-line description, tool box above
+  the fold (full intro moved below the tool, not removed). Dropzone:
+  "Drop files here or click to browse", Browse + Paste-from-clipboard
+  buttons, visible limits/formats, privacy line, strong drag state.
+  File list: thumbnail, name (truncates), original size, status chip
+  (Waiting/Processing/Done/Error), progress bar, remove, Add more files,
+  drag + up/down reorder where relevant. Settings as cards (collapsible
+  on mobile, sticky side column ≥900px once files exist), quality slider
+  with live value and +/− steppers, format as segmented buttons,
+  target-size presets. Results: "Original → new, saved X%" in green,
+  total-savings summary card, before/after slider, per-file Download,
+  Download All (ZIP), Start Over, native Share / Save to Photos when
+  `navigator.canShare({files})` is available. Sticky bottom action bar
+  on mobile with progress count ("3 of 12 done"). ARIA live
+  announcements, 44px touch targets, friendly errors with fix hints,
+  polite >15 MB / >100-page warnings. Image-to-PDF gets a live page
+  preview; PDF-to-Image gets select-all + per-page checkboxes +
+  download-selected ZIP; Rotate PDF keeps its visual page grid.
+- **Navigation/global:** frosted sticky header, Tools mega-menu grouped
+  by category with icons (keyboard: arrows/Esc), mobile full-height
+  slide-in drawer (search, category accordions, close button, scroll
+  lock, focus trap), navy footer (4 tool columns + Company + Partners /
+  Resources; accordions on mobile), cookie banner with equal-weight
+  Accept/Reject + Manage (stacked above the sticky bar on mobile),
+  custom 404 with popular tools, blog article max-width 720px with
+  table of contents + Related tools box.
+- **Backlink:** exactly one followable `https://abslorank.top/` link in
+  footer Partners/Resources and one in About (anchor text ABSLORANK).
+  The old `abslorank.malac.pp.ua` link is intentionally NOT used
+  (user-confirmed 29 Dec 2026).
+- **Mobile-first:** breakpoints 360/480/768/900/1024/1280, fluid grids,
+  no horizontal scroll (verified 320–390px in audit), safe-area insets,
+  `100dvh` drawer, inputs ≥16px (no iOS auto-zoom),
+  `touch-action: manipulation`, one-thumb sticky actions.
+
+### Rebuild commands (exact)
+
+```bash
+bun build src/app.js  --minify --target=browser --outfile src/app.min.js
+bun build src/app.css --minify --external="*.woff2" --outfile src/app.min.css
+python3 build.py
+# Expected output: Built 52 routes + 404.html
+```
+
+Deploy: push the ZIP contents **excluding `src/` and `build.py`** to
+`developersbiuro/abslopix` (main/root). Keep `src/` + `build.py` locally
+for future edits.
+
+### Manual test checklist after deploying
+
+- [ ] Homepage: search "compress", quick chips, tabs (All/Image/Convert/PDF/Extra), trust bar, CTA
+- [ ] Image Compressor: 3 photos, quality slider + steppers, format segmented, summary card, before/after, ZIP, Share (phone)
+- [ ] Compress to 100KB: presets 50/100/200/500KB + custom
+- [ ] Each converter once: PNG↔JPG, JPG/PNG→WebP, WebP→JPG/PNG, SVG→PNG, Base64, Favicon
+- [ ] HEIC to JPG with a real iPhone photo (untested here — no .heic sample)
+- [ ] Resize (px/%/preset), Crop (touch drag), Rotate & Flip, Watermark, EXIF remover, OCR, Passport, Meme, Color picker
+- [ ] Image to PDF: reorder, page size/orientation/margin + preview; JPG/PNG-to-PDF presets
+- [ ] PDF to Image: DPI choice, select-all, download selected; Merge, Split, Compress, Rotate PDF
+- [ ] Mobile (360–430px): drawer + search, sticky bar, paste, camera-roll upload, ZIP download, footer accordions, cookie banner
+- [ ] Dark mode on homepage + one tool page; desktop 1280px settings side column
+- [ ] iOS Safari: download + ZIP + Share/Save to Photos (not testable in this environment)
+
+### Verification for this redesign
+
+`python3 build.py` → **52 routes + 404**, sitemap 52 URLs, 0 broken
+internal links, canonical + valid JSON-LD on every page, 0 malac links,
+exactly 2 `abslorank.top` links site-wide in generated HTML templates
+(footer on every page + About body). Artifact audit: desktop + 390px
+mobile, 0px horizontal overflow, 0 console errors. Tool processor code
+was not modified in this redesign (UI wrappers only); the previous
+41/41 real-file headless pass stands for the engines. Lighthouse was
+**not** measured in this environment — targets (Perf 90+, A11y 95+,
+SEO 100, BP 95+, mobile LCP <2.5s/CLS <0.1/INP <200ms) remain targets,
+not measured results. HEIC and iOS Safari downloads remain untested
+here for lack of a real .heic file / iOS device.

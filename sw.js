@@ -1,4 +1,4 @@
-const CACHE = "abslopix-v3";
+const CACHE = "abslopix-v4";
 const CORE = ["/", "/app.min.css", "/app.min.js", "/manifest.webmanifest",
   "/assets/icon-192.png", "/assets/icon-512.png", "/assets/og-image.png",
   "/assets/fonts/inter-latin-wght-normal.woff2"];
