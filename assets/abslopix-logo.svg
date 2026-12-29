@@ -1,8 +1,8 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 340 88">
   <title>AbsloPix logo</title>
-  <rect x="4" y="4" width="80" height="80" rx="17.5" fill="#7C3AED"/>
+  <rect x="4" y="4" width="80" height="80" rx="17.5" fill="#4F46E5"/>
   <rect x="18" y="18" width="52" height="52" rx="10" fill="#FFFFFF"/>
-  <polygon points="26,63 41,43 50,54 56.5,46.5 64,63" fill="#7C3AED"/>
-  <rect x="49" y="28" width="10" height="10" rx="3" fill="#4F46E5"/>
-  <text x="100" y="59" font-family="Inter, 'Segoe UI', Arial, sans-serif" font-size="48" font-weight="800" letter-spacing="-1.5"><tspan fill="#0F172A">Abslo</tspan><tspan fill="#7C3AED">Pix</tspan></text>
+  <polygon points="26,63 41,43 50,54 56.5,46.5 64,63" fill="#4F46E5"/>
+  <rect x="49" y="28" width="10" height="10" rx="3" fill="#7C3AED"/>
+  <text x="100" y="59" font-family="Inter, 'Segoe UI', Arial, sans-serif" font-size="48" font-weight="800" letter-spacing="-1.5"><tspan fill="#0F172A">Abslo</tspan><tspan fill="#4F46E5">Pix</tspan></text>
 </svg>

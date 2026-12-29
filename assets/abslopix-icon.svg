@@ -1,7 +1,7 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 160">
   <title>AbsloPix icon</title>
-  <rect width="160" height="160" fill="#7C3AED"/>
+  <rect width="160" height="160" fill="#4F46E5"/>
   <rect x="28" y="28" width="104" height="104" rx="20" fill="#FFFFFF"/>
-  <polygon points="44,118 74,78 92,100 105,85 120,118" fill="#7C3AED"/>
-  <rect x="90" y="48" width="20" height="20" rx="6" fill="#4F46E5"/>
+  <polygon points="44,118 74,78 92,100 105,85 120,118" fill="#4F46E5"/>
+  <rect x="90" y="48" width="20" height="20" rx="6" fill="#7C3AED"/>
 </svg>

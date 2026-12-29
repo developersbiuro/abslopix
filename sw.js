@@ -1,4 +1,4 @@
-const CACHE = "abslopix-v13";
+const CACHE = "abslopix-v14";
 /* Precache core only: tools.min.js is runtime-cached by the fetch handler
    after the first tool visit, so homepage/blog installs stay light. */
 const CORE = ["/", "/app.min.css", "/core.min.js", "/manifest.webmanifest",
