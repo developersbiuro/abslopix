@@ -309,3 +309,55 @@ Logo, favicon, OG image, PWA `theme-color`/manifest updated to match.
 `assets/abslopix-icon-512.png`, `assets/abslopix-logo.png`,
 `assets/og-image.png` (plus `assets/abslopix-icon.svg`,
 `assets/abslopix-logo.svg`, `assets/manifest.webmanifest`).
+
+## Homepage refinement changelog (29 December 2026, late evening)
+
+Tool logic, URLs and SEO copy untouched. The tool count is now dynamic
+(`TOOLS.length` in `src/app.js`, `len(tools)` in `build.py`) and resolves
+to **50** in the title, meta description, hero text, JSON-LD
+(`numberOfItems`), sitemap/404 copy and this README.
+
+- **All-tools grid:** 3 columns ≥1024px, 2 on tablet, 1 on mobile;
+  equal-height cards, 20px padding, 44px icon, 16px semibold name, one
+  short hand-written line per tool (`SHORT` map, 14px, 2-line clamp).
+  Long descriptions stay on the tool pages. Subtle 2px hover lift.
+- **Hero:** primary dropzone inside the hero ("Drop images here to
+  compress", Choose files, or paste from clipboard / Ctrl+V). Dropped,
+  chosen or pasted images open the Image Compressor with the files
+  already loaded (in-memory handoff mirrored to a transient IndexedDB
+  entry that is deleted on pickup; files never leave the device).
+  Desktop right side shows a before/after preview card styled as the
+  real compressor UI (`IMG_2841.jpg`, 2.4 MB → 480 KB, saved 80%,
+  animated compare handle + progress bar, `prefers-reduced-motion`
+  respected); hidden below 1024px, dropzone full width.
+- **Category colours:** Image `#4F46E5`, Convert `#7C3AED`, PDF
+  `#E11D48`, Extra `#0D9488` as tab accents/dots and icon tints (soft
+  tint background + darker AA icon shade: 7.1/6.5/5.7/5.2:1 light,
+  ≥8:1 dark; selected Extra tab uses `#0F766E` so white text stays AA).
+- **Badges:** "Top 6" and tool-count pills at 13px, soft indigo.
+- **Header:** solid indigo "Compress Image" CTA beside the theme
+  toggle on desktop; mobile keeps logo + theme + menu only.
+- How it works (3 steps), Why AbsloPix, FAQ accordion and 3 latest
+  blog cards were already below the grid and remain.
+- **Footer/About backlink:** only the single followable
+  `https://abslorank.top/` (footer Partners / Resources + once on
+  About), per the owner's explicit decision. No malac link anywhere.
+- **Brand assets:** favicon data-URI changed from old blue `#1264B5`
+  to indigo `#4F46E5`; `theme-color` and manifest `theme_color` now
+  `#4F46E5`. Logo, apple-touch icon and `og-image.png` were already
+  indigo/violet and are **unchanged binaries** in this build — no
+  binary re-upload needed beyond the normal ZIP contents.
+- **Look:** deliberately restrained — flat navy hero (glow blob and
+  glass chips removed), solid indigo primary buttons, no gradient
+  text; preview card mirrors the real tool UI with a real filename
+  and honest numbers.
+- Service-worker cache bumped to `abslopix-v6`.
+
+### Rebuild commands (exact)
+
+```bash
+bun build src/app.js  --minify --target=browser --outfile src/app.min.js
+bun build src/app.css --minify --external="*.woff2" --outfile src/app.min.css
+python3 build.py
+# Expected output: Built 75 routes + 404.html
+```
