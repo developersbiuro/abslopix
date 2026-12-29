@@ -1,6 +1,6 @@
 # AbsloPix — Free Image & PDF Tools
 
-27 free, client-side image and PDF tools for **https://pix.abslorank.top**.
+50 free, client-side image and PDF tools for **https://pix.abslorank.top**.
 All file processing happens 100% in the visitor's browser — files are never
 uploaded to a server. No sign-up, no watermark.
 
@@ -25,7 +25,7 @@ uploaded to a server. No sign-up, no watermark.
 ## Project structure
 
 - `index.html`, `<tool>/index.html`, `blog/<slug>/index.html`, `about/`, … —
-  one real HTML file per route (52 routes) with pre-rendered title, meta
+  one real HTML file per route (75 routes) with pre-rendered title, meta
   description, canonical, Open Graph/Twitter tags, JSON-LD **and the full
   unique page content** (intro, about, how-to steps, tips, visible FAQs,
   related-tool/guide links, footer/nav links) in raw HTML.
@@ -187,7 +187,7 @@ to `abslopix-v4`), sitemap or robots changed; ad slots stay hidden.
 bun build src/app.js  --minify --target=browser --outfile src/app.min.js
 bun build src/app.css --minify --external="*.woff2" --outfile src/app.min.css
 python3 build.py
-# Expected output: Built 52 routes + 404.html
+# Expected output: Built 75 routes + 404.html
 ```
 
 Deploy: push the ZIP contents **excluding `src/` and `build.py`** to
@@ -221,3 +221,91 @@ was not modified in this redesign (UI wrappers only); the previous
 SEO 100, BP 95+, mobile LCP <2.5s/CLS <0.1/INP <200ms) remain targets,
 not measured results. HEIC and iOS Safari downloads remain untested
 here for lack of a real .heic file / iOS device.
+
+## Competitor gap-closure changelog (29 December 2026, night)
+
+Benchmarked against the tool suites that rank on Google SERPs (iLoveIMG,
+iLovePDF, TinyPNG, Squoosh, Smallpdf-style suites). Every missing tool
+that genuinely works 100% client-side was added as its own clean-URL
+route with unique SEO content (title/description/H1, intro, about,
+how-to, tips, 5 FAQs + FAQ schema, related links), wired into homepage
+tabs/search, mega-menu, mobile drawer, footer and sitemap. **27 → 50
+tools, 52 → 75 routes.** Service-worker cache bumped to `abslopix-v5`.
+AdSense stays hidden; the followable `abslorank.top` link remains
+footer + About only.
+
+New image tools: Blur Image (blur/pixelate redaction), Grayscale Image,
+Adjust Image (brightness/contrast/saturation, live preview), Add Border
+to Image, Circle Crop Image (transparent PNG), Merge Images
+(side-by-side/vertical/grid collage), Add Text to Image (font/position/
+outline/pill, live preview). New converters: GIF→JPG (first frame),
+AVIF→JPG, BMP→JPG, TIFF→JPG (UTIF.js + pako, lazy-loaded with SRI),
+PNG→ICO (multi-size 16–256px), ICO→PNG (largest entry; modern
+PNG-compressed and legacy BMP/DIB icons). New PDF tools: Add Page
+Numbers, Watermark PDF (single diagonal or tiled), Delete PDF Pages
+and Extract PDF Pages (visual thumbnail grids), PDF to Text (embedded
+text layer; honest OCR guidance for scans), Extract Images from PDF
+(original embedded quality), Sign PDF (draw/type visual signature —
+explicitly not a cryptographic signature), Crop PDF (margin trim;
+explicitly not redaction). New extras: QR Code Generator (content
+encoded directly, no redirect/expiry; qrcode-generator lazy + SRI),
+Signature Maker (transparent trimmed PNG).
+
+Feature gaps closed in existing tools: Image Compressor gains AVIF
+output where the browser encoder supports it, with an honest
+"saved as JPG instead" fallback note (same for WebP); compressor
+default quality raised to 80 (quality first); Resize presets extended
+(Story/Reel 1080×1920, X header, LinkedIn banner, Pinterest pin —
+existing Instagram/YouTube/Facebook/WhatsApp presets verified kept);
+before/after compare slider now also on the new effect tools; "New"
+badges on the 23 added tools; mega-menu scrolls within the viewport
+now that categories are longer.
+
+**Known gaps deliberately NOT faked** (need a server or AI models, which
+would break the no-upload rule): AI background remover, AI image
+upscaling/enhancement, Word/Excel/PowerPoint conversion both ways
+(including PDF-to-Word), PDF repair/OCR-of-scanned-PDF as a one-click
+suite feature (use PDF→Image + OCR instead), and cryptographic digital
+signatures. If these are ever added, they need a backend and a privacy
+rethink — they must not be simulated client-side.
+
+Quality notes: high-quality canvas smoothing everywhere, premultiplied
+alpha in blur (no dark halos), luminance-weighted grayscale/adjust,
+keep-original-if-larger in the compressor, target-size binary search
+for maximum quality under the limit, lossless PNG/ICO/PDF page copying
+where the format allows, PDF rendering at chosen DPI. Encoder limit,
+honestly: browser canvas JPEG/WebP/AVIF encoders are good but not
+mozjpeg/libwebp-tuned; a WASM encoder (Squoosh-style) is the future
+upgrade path if bundle size allows.
+
+### Manual test checklist additions (gap-closure tools)
+
+- [ ] Blur (strong + pixelate) and Grayscale on a screenshot; check before/after
+- [ ] Adjust sliders live preview; Border width/colour; Circle crop transparency on dark background
+- [ ] Merge Images: 3 photos side-by-side, vertical, grid; reorder first
+- [ ] Add Text: outline + pill readability on a busy photo
+- [ ] GIF (animated → first frame), AVIF, BMP, TIFF (real scanner file), PNG→ICO on Windows, ICO→PNG
+- [ ] Page numbers (skip cover, "1 of N"), Watermark PDF (tiled), Crop PDF margins
+- [ ] Delete/Extract pages visual grids; PDF to Text on a Word-exported PDF and on a scan (OCR message)
+- [ ] Extract Images from a catalogue PDF; Sign PDF by finger on phone, check placement
+- [ ] QR code: generate, scan with iPhone + Android before printing; Signature Maker PNG in a document
+- [ ] Compressor AVIF output on Chrome; fallback message on a browser without AVIF encoding
+
+### Palette change (29 December 2026, user-approved)
+
+AbsloPix moved from the ABSLORANK blue family to an indigo/violet system
+(main abslorank.top site unchanged): Primary Indigo `#4F46E5` (hover
+`#4338CA`), Secondary Violet `#7C3AED`, gradient
+`linear-gradient(135deg,#4F46E5,#7C3AED)`, Hero/Footer Dark Navy
+`#0F172A`, background `#F8FAFC`, text `#0F172A`, muted `#475569`,
+border `#E2E8F0`; Success Emerald `#10B981`, Warning Amber `#F59E0B`,
+Error Red `#EF4444` as fills, with darker text shades (`#047857`,
+`#B45309`, `#DC2626`) where the fill colour would fail WCAG AA as text.
+Dark mode: bg `#0B1120`, card `#162033`, text `#F1F5F9`, border
+`#263449`. All key text pairs verified ≥4.5:1 in light and dark.
+Logo, favicon, OG image, PWA `theme-color`/manifest updated to match.
+**Changed binary assets that must be re-uploaded on deploy:**
+`assets/icon-192.png`, `assets/icon-512.png`,
+`assets/abslopix-icon-512.png`, `assets/abslopix-logo.png`,
+`assets/og-image.png` (plus `assets/abslopix-icon.svg`,
+`assets/abslopix-logo.svg`, `assets/manifest.webmanifest`).
