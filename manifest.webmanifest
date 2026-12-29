@@ -1,5 +1,5 @@
 {
-  "name": "AbsloPix \u2014 Free Image & PDF Tools",
+  "name": "AbsloPix — Free Image & PDF Tools",
   "short_name": "AbsloPix",
   "description": "50 free browser-based image and PDF tools. Files are processed locally and never uploaded.",
   "start_url": "/",
@@ -19,6 +19,12 @@
       "sizes": "512x512",
       "type": "image/png",
       "purpose": "any"
+    },
+    {
+      "src": "/assets/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
     }
   ]
 }
